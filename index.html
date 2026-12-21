@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; img-src 'self' data: https:; connect-src https://api.maildrop.cc; font-src https://fonts.gstatic.com; base-uri 'none'; form-action 'none'">
+<meta http-equiv="X-Content-Type-Options" content="nosniff">
+<meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, maximum-scale=1, user-scalable=no">
+<meta name="theme-color" content="#000000">
+<meta name="description" content="Unknown Mail: e-mail temporário ultra-rápido, livre de spam e com leitor inteligente de códigos de verificação OTP.">
+<title>Unknown Mail</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%230abab5'/%3E%3Cpath d='M13 3 6 13.5h5L10 21l8-11h-5z' fill='%23022423'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600;12..96,800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<script src="icons.js"></script>
+</head>
+<body data-view="home">
+<div class="ambient-glow" aria-hidden="true"><i></i><i></i></div>
+
+<header class="top-nav">
+  <a class="brand-logo" href="#inicio" data-icon="unknown">
+    <b>Unknown</b><span>mail</span>
+  </a>
+  <nav class="nav-links only-home" aria-label="Navegação">
+    <a href="#recursos">Recursos</a>
+    <a href="#discord">Contas Discord</a>
+    <a href="#duvidas">Dúvidas</a>
+  </nav>
+  <span class="flex-spacer"></span>
+  <button id="theme" class="icon-touch-btn" type="button" aria-label="Alternar tema"></button>
+  <a class="btn-primary sm only-home" href="#app" data-icon="inbox">Abrir caixa</a>
+  <a class="btn-ghost sm only-app" href="#inicio" data-icon="back">Início</a>
+</header>
+
+<section id="home">
+  <div class="hero">
+    <div class="hero-content">
+      <div class="badge-pill rise" data-d="0">
+        <span class="pulse-dot"></span>Extrator de Códigos 2FA / OTP
+      </div>
+      <h1 class="rise" data-d="1">Um e-mail <em>na hora</em>.<br>Copie códigos em 1 toque.</h1>
+      <p class="hero-desc rise" data-d="2">
+        Receba confirmações sem expor sua caixa real. O aplicativo extrai automaticamente o código de verificação para você copiar sem perder tempo.
+      </p>
+      <div class="cta-group rise" data-d="3">
+        <a class="btn-primary" href="#app" data-icon="bolt">Criar e-mail descartável</a>
+        <a class="btn-ghost" href="#discord">Criar conta no Discord</a>
+      </div>
+      <ul class="stats-grid rise" data-d="4">
+        <li><strong>0s</strong><span>sem cadastro</span></li>
+        <li><strong>1 toque</strong><span>copia o OTP</span></li>
+        <li><strong>OLED</strong><span>preto puro</span></li>
+      </ul>
+    </div>
+
+    <div class="interactive-demo rise" data-d="2" aria-hidden="true">
+      <div class="demo-window">
+        <div class="window-bar">
+          <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+          <span class="window-title">detecção de código ativa</span>
+        </div>
+        <div class="demo-otp-card">
+          <div class="otp-meta">
+            <span class="otp-service">Discord Security</span>
+            <span class="otp-time">chegou agora</span>
+          </div>
+          <div class="otp-code-row">
+            <span class="otp-number">849 201</span>
+            <span class="chip-action">Copiar código</span>
+          </div>
+        </div>
+        <div class="demo-inbox-item">
+          <div class="demo-avatar">D</div>
+          <div class="demo-text">
+            <strong>Confirme seu cadastro</strong>
+            <small>Use 849201 para concluir...</small>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div id="recursos" class="section-container">
+    <h2 class="reveal">Projetado para <em>agilidade</em> no mobile</h2>
+    <ul class="features-grid">
+      <li class="reveal" data-d="0">
+        <span class="feature-icon" data-icon="key"></span>
+        <h3>Extrator Inteligente de OTP</h3>
+        <p>Identifica automaticamente códigos numéricos ou tokens de autenticação e permite copiá-los diretamente.</p>
+      </li>
+      <li class="reveal" data-d="1">
+        <span class="feature-icon" data-icon="sparkle"></span>
+        <h3>Microinterações Fluidas</h3>
+        <p>Transições suaves com resposta tátil elástica a cada clique para uma navegação instantânea.</p>
+      </li>
+      <li class="reveal" data-d="2">
+        <span class="feature-icon" data-icon="shield"></span>
+        <h3>Bloqueador de Rastreamento</h3>
+        <p>Imagens e pixels invisíveis são bloqueados para proteger a sua privacidade e IP.</p>
+      </li>
+      <li class="reveal" data-d="3">
+        <span class="feature-icon" data-icon="moon"></span>
+        <h3>Dark OLED Real</h3>
+        <p>Preto absoluto (`#000000`) para máxima economia de energia em telas AMOLED.</p>
+      </li>
+    </ul>
+  </div>
+
+  <div id="discord" class="section-container">
+    <div class="special-card reveal">
+      <div class="special-header">
+        <span class="feature-icon" data-icon="bolt"></span>
+        <div>
+          <h2>Como criar contas no <em>Discord</em> 100% Grátis</h2>
+          <p class="card-subtitle">O Discord rejeita e-mails temporários conhecidos. Use este método gratuito e infalível:</p>
+        </div>
+      </div>
+      <div class="solution-steps">
+        <div class="sol-step">
+          <span class="step-num">1</span>
+          <div>
+            <strong>O Segredo do Ponto no Gmail (Dot Trick)</strong>
+            <p>Se você tem um Gmail (ex: <code>usuario@gmail.com</code>), o Discord considera <code>u.suario@gmail.com</code> e <code>us.uario@gmail.com</code> como contas novas, mas as mensagens chegam na mesma caixa.</p>
+          </div>
+        </div>
+        <div class="sol-step">
+          <span class="step-num">2</span>
+          <div>
+            <strong>O Truque do Mais (Plus Trick)</strong>
+            <p>Você também pode usar <code>usuario+discord1@gmail.com</code>. O Discord aceita de primeira porque o domínio é legítimo da Google.</p>
+          </div>
+        </div>
+        <div class="sol-step">
+          <span class="step-num">3</span>
+          <div>
+            <strong>Gerador Integrado no App</strong>
+            <p>Construímos uma ferramenta dentro do aplicativo para gerar essas variações para você na hora.</p>
+          </div>
+        </div>
+      </div>
+      <div class="action-footer">
+        <a class="btn-primary sm" href="#app">Usar Gerador no App</a>
+      </div>
+    </div>
+  </div>
+
+  <div id="duvidas" class="section-container narrow">
+    <h2 class="reveal">Dúvidas <em>frequentes</em></h2>
+    <details class="reveal"><summary>Como o código OTP é localizado?<span data-icon="chevron"></span></summary><p>O sistema processa o texto e identifica padrões de 4 a 8 caracteres frequentemente associados a e-mails de confirmação.</p></details>
+    <details class="reveal"><summary>Quanto tempo os e-mails duram?<span data-icon="chevron"></span></summary><p>As caixas ficam ativas por até 24 horas no MailDrop. Para contas que queira manter por anos, use o truque do Gmail acima.</p></details>
+    <details class="reveal"><summary>Posso enviar mensagens?<span data-icon="chevron"></span></summary><p>Não. O serviço funciona estritamente em modo de recebimento para evitar uso indevido de spam.</p></details>
+  </div>
+</section>
+
+<!-- APP INTERFACE -->
+<div id="app" hidden>
+  <div class="app-layout">
+    <aside class="sidebar-panel">
+      <div class="action-create">
+        <button id="new" class="btn-primary full-width" type="button" data-icon="plus">
+          <span id="newLabel">Novo e-mail</span>
+        </button>
+        <div class="cooldown-track" aria-hidden="true"><i id="bar"></i></div>
+      </div>
+
+      <nav id="folders" class="folder-nav" aria-label="Categorias"></nav>
+
+      <div class="sidebar-section-title">
+        <span>Minhas Caixas</span>
+      </div>
+      <ul id="accounts" class="accounts-scroll"></ul>
+
+      <div class="discord-helper-card">
+        <div class="dh-head">
+          <span data-icon="bolt"></span>
+          <strong>Gerador para Discord</strong>
+        </div>
+        <p class="muted">Gere variações do seu Gmail aceitas no Discord:</p>
+        <div class="dh-input-group">
+          <input type="text" id="gmailInput" placeholder="seuemail@gmail.com" inputmode="email" autocomplete="off">
+          <button id="gmailGenBtn" class="btn-ghost sm" type="button">Gerar</button>
+        </div>
+        <div id="gmailResult" class="dh-result" hidden>
+          <span id="gmailResultText" class="mono"></span>
+          <button id="gmailCopyBtn" class="btn-primary sm" type="button" data-icon="copy">Copiar</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-panel">
+      <div id="view"></div>
+    </main>
+  </div>
+</div>
+
+<p id="notice" class="floating-toast" role="status" hidden></p>
+
+<!-- MODAL / BOTTOM SHEET MOBILE -->
+<div id="modal" class="sheet-backdrop" hidden>
+  <div class="sheet-card" role="dialog" aria-modal="true" aria-labelledby="mSubject">
+    <div class="sheet-handle" aria-hidden="true"></div>
+    <div class="sheet-head">
+      <div class="header-titles">
+        <h3 id="mSubject"></h3>
+        <p id="mMeta" class="meta-info"></p>
+      </div>
+      <button id="mClose" class="icon-touch-btn" type="button" aria-label="Fechar" data-icon="x"></button>
+    </div>
+    
+    <!-- BANNER DE CÓDIGO OTP EXTRAÍDO -->
+    <div id="mOtpBanner" class="otp-highlight-banner" hidden>
+      <div class="otp-box-content">
+        <span class="otp-caption">Código de Verificação Encontrado</span>
+        <strong id="mOtpCode" class="otp-val">------</strong>
+      </div>
+      <button id="mCopyOtp" class="btn-primary sm copy-btn-interactive" type="button" data-icon="copy">
+        <span>Copiar Código</span>
+      </button>
+    </div>
+
+    <div id="mBody" class="sheet-body-content"></div>
+    
+    <div class="sheet-footer">
+      <button id="mSpam" class="btn-ghost" type="button"></button>
+      <button id="mDelete" class="btn-danger" type="button" data-icon="trash">Excluir e-mail</button>
+    </div>
+  </div>
+</div>
+
+<footer class="app-footer">
+  <span class="brand-mini">Unknown<span>mail</span></span>
+  <span>Client-Side • Fast OTP Engine</span>
+</footer>
+<script src="app.js"></script>
+</body>
+</html>
