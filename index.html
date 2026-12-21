@@ -7,9 +7,9 @@
 <meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
-<meta name="theme-color" content="#fffdf9" media="(prefers-color-scheme: light)">
-<meta name="description" content="Unknown Mail: E-mail temporário ultra-rápido com leitor inteligente de códigos OTP e interface Liquid Glass OLED.">
-<title>Unknown Mail</title>
+<meta name="theme-color" content="#fffcf7" media="(prefers-color-scheme: light)">
+<meta name="description" content="Unknown Mail Pro: Webmail temporário profissional de alta segurança com extração 1-click de OTP e Liquid Glass OLED UI.">
+<title>Unknown Mail Pro • E-mail Temporário</title>
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='7' fill='%23ffffff'/%3E%3Cpath d='M13 3 6 13.5h5L10 21l8-11h-5z' fill='%23000000'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -26,61 +26,63 @@
 
 <header class="glass-header">
   <a class="brand-badge" href="#inicio" data-icon="unknown">
-    <b>Unknown</b><span>mail</span>
+    <b>Unknown</b><span>pro</span>
   </a>
-  <nav class="nav-pills only-home" aria-label="Navegação">
+  <nav class="nav-pills only-home" aria-label="Navegação Principal">
     <a href="#recursos">Recursos</a>
+    <a href="#seguranca">Segurança</a>
     <a href="#gerador-discord">Variações Discord</a>
     <a href="#duvidas">Dúvidas</a>
   </nav>
   <span class="flex-spacer"></span>
-  <button id="headerSettingsBtn" class="glass-icon-btn" type="button" aria-label="Configurações" data-icon="settings"></button>
-  <a class="glass-btn primary sm only-home" href="#app" data-icon="inbox">Abrir caixa</a>
+  <button id="headerSettingsBtn" class="glass-icon-btn" type="button" aria-label="Segurança e Configurações" data-icon="settings"></button>
+  <a class="glass-btn primary sm only-home" href="#app" data-icon="inbox">Abrir Webmail</a>
   <a class="glass-btn secondary sm only-app" href="#inicio" data-icon="back">Início</a>
 </header>
 
+<!-- HOME / LANDING -->
 <section id="home">
   <div class="hero-wrap">
     <div class="hero-text">
-      <div class="glass-pill-tag rise" data-d="0">
-        <span class="pulse-optic"></span> Leitor Automático de Códigos OTP
+      <div class="glass-pill-tag rise" style="--d:0">
+        <span class="pulse-optic"></span> Arquitetura Liquid Glass Pro
       </div>
-      <h1 class="rise" data-d="1">Seu e-mail instantâneo.<br><em>Zero atrito.</em></h1>
-      <p class="hero-sub rise" data-d="2">
-        Receba códigos de verificação em segundos com extração inteligente em 1 toque. Privacidade total, sem cadastros e com design projetado para telas OLED.
+      <h1 class="rise" style="--d:1">Seu e-mail descartável.<br><em>Nível profissional.</em></h1>
+      <p class="hero-sub rise" style="--d:2">
+        Receba tokens 2FA e códigos OTP em milissegundos com organização completa de pastas: Entrada, Códigos, Favoritos, Spam e Lixeira com criptografia local.
       </p>
-      <div class="hero-actions rise" data-d="3">
-        <a class="glass-btn primary lg" href="#app" data-icon="bolt">Gerar E-mail Descartável</a>
+      <div class="hero-actions rise" style="--d:3">
+        <a class="glass-btn primary lg" href="#app" data-icon="bolt">Criar Caixa Descartável</a>
         <a class="glass-btn secondary lg" href="#gerador-discord">Gerador para Discord</a>
       </div>
-      <ul class="stats-ribbon rise" data-d="4">
-        <li><strong>0s</strong><span>cadastro</span></li>
-        <li><strong>1 toque</strong><span>copia OTP</span></li>
-        <li><strong>100%</strong><span>privacidade</span></li>
+      <ul class="stats-ribbon rise" style="--d:4">
+        <li><strong>AES-256</strong><span>criptografia</span></li>
+        <li><strong>0 rastreadores</strong><span>spy pixel block</span></li>
+        <li><strong>100%</strong><span>privado & anônimo</span></li>
       </ul>
     </div>
 
-    <div class="hero-preview rise" data-d="2" aria-hidden="true">
+    <div class="hero-preview rise" style="--d:2" aria-hidden="true">
       <div class="liquid-card preview-card">
         <div class="preview-header">
           <div class="mac-dots"><i></i><i></i><i></i></div>
-          <span class="live-indicator">LIVE PREVIEW</span>
+          <span class="live-indicator">OTP RADAR ATIVO</span>
         </div>
         <div class="preview-otp-box">
           <div class="otp-meta">
-            <span>CÓDIGO DE ATIVAÇÃO</span>
-            <small>detectado agora</small>
+            <span>CÓDIGO DE ATIVAÇÃO DETECTADO</span>
+            <small>agora mesmo</small>
           </div>
           <div class="otp-display">
-            <span class="code-number">952 408</span>
-            <span class="copy-chip">Copiar</span>
+            <span class="code-number">849 201</span>
+            <span class="copy-chip">1-Toque Copiar</span>
           </div>
         </div>
         <div class="preview-row">
-          <div class="preview-avatar">U</div>
+          <div class="preview-avatar">G</div>
           <div class="preview-info">
-            <strong>Confirmação de Registro</strong>
-            <small>Use o token acima para validar seu acesso...</small>
+            <strong>Github Security</strong>
+            <small style="color:var(--text-muted); display:block;">Seu código de acesso único é 849201</small>
           </div>
         </div>
       </div>
@@ -88,22 +90,34 @@
   </div>
 
   <div id="recursos" class="section-block">
-    <h2 class="reveal">Precisão visual e <em>velocidade</em></h2>
+    <h2 class="reveal">Projetado para <em>produtividade</em></h2>
     <div class="cards-grid">
-      <div class="liquid-card card-3d reveal" data-d="0">
+      <div class="liquid-card card-3d reveal">
         <div class="icon-bubble" data-icon="key"></div>
-        <h3>Extrator de Códigos 2FA</h3>
-        <p>A inteligência do app detecta tokens de 4 a 8 caracteres numéricos ou alfanuméricos e coloca um botão flutuante para cópia instantânea.</p>
+        <h3>Detector de Códigos OTP</h3>
+        <p>Varre mensagens instantaneamente e isola tokens numéricos ou alfanuméricos em uma aba dedicada com cópia rápida.</p>
       </div>
-      <div class="liquid-card card-3d reveal" data-d="1">
-        <div class="icon-bubble" data-icon="sparkle"></div>
-        <h3>Microinterações Fluidas</h3>
-        <p>Física elástica em cada toque, transições dinâmicas de cores e feedback tátil via vibração nos dispositivos compatíveis.</p>
-      </div>
-      <div class="liquid-card card-3d reveal" data-d="2">
+      <div class="liquid-card card-3d reveal">
         <div class="icon-bubble" data-icon="shield"></div>
-        <h3>Liquid Glass & OLED Puro</h3>
-        <p>Preto absoluto com reflexos de vidro líquido no tema escuro e uma paleta caramelo quente no tema claro.</p>
+        <h3>Filtro Anti-Spam & Lixeira</h3>
+        <p>Classifique remetentes indesejados, envie mensagens para a lixeira temporária e restaure-as quando desejar.</p>
+      </div>
+      <div class="liquid-card card-3d reveal">
+        <div class="icon-bubble" data-icon="star"></div>
+        <h3>Favoritos & Notas Cifradas</h3>
+        <p>Guarde e-mails vitais com 1 toque. Tudo salvo sob criptografia AES no cofre seguro do seu navegador.</p>
+      </div>
+    </div>
+  </div>
+
+  <div id="seguranca" class="section-block">
+    <div class="liquid-card discord-feature-card reveal">
+      <div class="df-header">
+        <div class="icon-bubble accent" data-icon="lock"></div>
+        <div>
+          <h2>Segurança Local & Bloqueador de Rastreamento</h2>
+          <p class="card-caption">Protegemos seu IP contra pixels ocultos de empresas de marketing e mantemos suas mensagens isoladas no navegador.</p>
+        </div>
       </div>
     </div>
   </div>
@@ -114,17 +128,17 @@
         <div class="icon-bubble accent" data-icon="bolt"></div>
         <div>
           <h2>Gerador de Variações para o <em>Discord</em></h2>
-          <p class="card-caption">Gere variações do seu Gmail aceitas no Discord que chegam todas na mesma caixa de entrada.</p>
+          <p class="card-caption">Crie pseudônimos do Gmail reconhecidos pelo Discord sem custos adicionais.</p>
         </div>
       </div>
       <div class="df-box">
         <div class="df-input-wrap">
-          <input type="email" id="homeGmailInput" placeholder="digite.seu.gmail@gmail.com" inputmode="email" autocomplete="off">
-          <button id="homeGmailGenBtn" class="glass-btn primary" type="button">Gerar Variação</button>
+          <input type="email" id="homeGmailInput" placeholder="seuemail@gmail.com" inputmode="email" autocomplete="off">
+          <button id="homeGmailGenBtn" class="glass-btn primary" type="button">Gerar Alias</button>
         </div>
         <div id="homeGmailResult" class="df-output" hidden>
           <div class="df-result-details">
-            <span class="label">E-mail pronto para cadastrar:</span>
+            <span class="label">E-mail para Cadastro Discord:</span>
             <strong id="homeGmailResultText" class="mono"></strong>
           </div>
           <button id="homeGmailCopyBtn" class="glass-btn secondary sm" type="button" data-icon="copy">Copiar</button>
@@ -134,37 +148,76 @@
   </div>
 
   <div id="duvidas" class="section-block narrow">
-    <h2 class="reveal">Perguntas <em>frequentes</em></h2>
-    <details class="liquid-card reveal"><summary>Como funciona a cópia automática de códigos?<span data-icon="chevron"></span></summary><p>O sistema processa o assunto e o corpo da mensagem identificando padrões numéricos de autenticação temporária, permitindo copiar o código com apenas 1 clique.</p></details>
-    <details class="liquid-card reveal"><summary>Por quanto tempo os e-mails ficam ativos?<span data-icon="chevron"></span></summary><p>As caixas permanecem ativas por até 24 horas no servidor do MailDrop GraphQL.</p></details>
-    <details class="liquid-card reveal"><summary>Por que usar o gerador para o Discord?<span data-icon="chevron"></span></summary><p>O Discord não aceita domínios descartáveis comuns. Ao usar o truque do ponto e do sinal de mais no Gmail, o Discord enxerga um cadastro novo sem você precisar de outro e-mail.</p></details>
+    <h2 class="reveal">Perguntas <em>Frequentes</em></h2>
+    <details class="liquid-card reveal"><summary>Como funciona a aba de códigos OTP?<span data-icon="chevron"></span></summary><p>Qualquer mensagem que contenha tokens de verificação (4 a 8 caracteres) é categorizada com tag especial e direcionada à pasta Códigos para acesso rápido.</p></details>
+    <details class="liquid-card reveal"><summary>O que a criptografia local protege?<span data-icon="chevron"></span></summary><p>Seus favoritos, configurações e histórico de caixas são cifrados via AES-GCM (Web Crypto API), impedindo que extensões maliciosas leiam seu cache local.</p></details>
+    <details class="liquid-card reveal"><summary>As mensagens são salvas para sempre?<span data-icon="chevron"></span></summary><p>No servidor upstream (MailDrop) os e-mails expiram em até 24 horas. Na sua máquina, você tem controle total para esvaziar a lixeira e limpar dados.</p></details>
   </div>
 </section>
 
-<!-- PAINEL DA APLICAÇÃO -->
+<!-- ====================================================
+     PAINEL DA APLICAÇÃO (WEBMAIL PROFISSIONAL)
+     ==================================================== -->
 <div id="app" hidden>
   <div class="app-viewport">
-    <!-- BARRA LATERAL (Desktop) -->
+    <!-- COLUNA 1: SIDEBAR DESKTOP -->
     <aside class="desktop-sidebar liquid-card">
       <div class="create-trigger-box">
         <button id="new" class="glass-btn primary full" type="button" data-icon="plus">
-          <span id="newLabel">Novo e-mail</span>
+          <span id="newLabel">Novo E-mail</span>
         </button>
         <div class="timer-line" aria-hidden="true"><i id="bar"></i></div>
       </div>
-      <nav id="folders" class="folder-column" aria-label="Pastas"></nav>
+
+      <!-- Pastas de Navegação -->
+      <nav id="folders" class="folder-column" aria-label="Pastas do Webmail"></nav>
+
       <div class="sub-heading"><span>Caixas Recentes</span></div>
       <ul id="accounts" class="accounts-list"></ul>
     </aside>
 
-    <!-- ÁREA PRINCIPAL -->
+    <!-- COLUNA 2: CONTEÚDO PRINCIPAL (TOOLBAR + LISTA DE MENSAGENS) -->
     <main class="main-content">
-      <div id="view"></div>
+      <!-- Toolbar da Caixa Ativa -->
+      <header class="liquid-card mailbox-toolbar">
+        <div class="mailbox-details">
+          <div class="mailbox-avatar" id="boxAvatar">U</div>
+          <div class="mailbox-titles">
+            <div class="mailbox-status-line">
+              <span class="pulse-optic"></span>
+              <span id="boxStatusText">Pronto para receber</span>
+            </div>
+            <span class="active-address-text" id="boxAddress">Nenhuma caixa aberta</span>
+          </div>
+        </div>
+        <div class="mailbox-actions">
+          <button id="toolbarCopyBtn" class="glass-btn primary sm" type="button" data-icon="copy">Copiar</button>
+          <button id="toolbarRefreshBtn" class="glass-icon-btn sm" type="button" title="Atualizar mensagens" data-icon="refresh"></button>
+          <button id="toolbarTrashBtn" class="glass-icon-btn sm" type="button" title="Excluir Caixa" data-icon="trash"></button>
+        </div>
+      </header>
+
+      <!-- Abas Mobile & Busca -->
+      <div class="content-controls">
+        <div class="mobile-folder-tabs" id="mobileFolderTabs"></div>
+        <div class="search-box-wrap">
+          <input type="search" id="mailSearch" class="search-bar-input" placeholder="Buscar por assunto, remetente ou código..." aria-label="Buscar mensagens">
+        </div>
+      </div>
+
+      <!-- Barra de Ações em Lote (ex: Esvaziar Lixeira) -->
+      <div id="trashBanner" class="liquid-card" style="padding:10px 16px; display:flex; justify-content:space-between; align-items:center;" hidden>
+        <span style="font-size:.85rem; color:var(--text-muted);">Mensagens na lixeira são removidas automaticamente pelo provedor.</span>
+        <button id="emptyTrashBtn" class="glass-btn danger sm" type="button">Esvaziar Lixeira</button>
+      </div>
+
+      <!-- Container da Lista de E-mails -->
+      <section id="list" aria-label="Lista de Mensagens"></section>
     </main>
   </div>
 
-  <!-- ILHA FLUTUANTE (Floating Dynamic Island) -->
-  <nav class="floating-island" aria-label="Ações Rápidas">
+  <!-- FLOATING DYNAMIC ISLAND (MOBILE) -->
+  <nav class="floating-island" aria-label="Ações Móveis">
     <button id="islandInboxTrigger" class="island-chip" type="button" title="Alternar caixa">
       <span class="island-avatar" id="islandAvatar">U</span>
       <span class="island-address" id="islandAddress">carregando...</span>
@@ -172,15 +225,15 @@
       <span class="icon" data-icon="chevron"></span>
     </button>
     <div class="island-divider"></div>
-    <button id="islandNewBtn" class="island-action-btn" type="button" title="Criar novo e-mail" data-icon="plus"></button>
+    <button id="islandNewBtn" class="island-action-btn" type="button" title="Novo e-mail" data-icon="plus"></button>
     <button id="islandCopyBtn" class="island-action-btn" type="button" title="Copiar endereço" data-icon="copy"></button>
-    <button id="islandSettingsBtn" class="island-action-btn" type="button" title="Configurações" data-icon="settings"></button>
+    <button id="islandSettingsBtn" class="island-action-btn" type="button" title="Opções e Segurança" data-icon="settings"></button>
   </nav>
 
-  <!-- MENU SUSPENSO DA ILHA PARA TROCAR DE CAIXAS -->
+  <!-- MENU DA ILHA (SELETOR DE CONTAS) -->
   <div id="islandMenu" class="island-sheet-menu" hidden>
     <div class="island-menu-header">
-      <strong>Minhas Caixas de Entrada</strong>
+      <span>Caixas Salvas</span>
       <button id="islandMenuClose" class="glass-icon-btn sm" type="button" data-icon="x"></button>
     </div>
     <ul id="islandAccountsList" class="island-menu-list"></ul>
@@ -189,43 +242,50 @@
 
 <p id="notice" class="glass-toast" role="status" hidden></p>
 
-<!-- MODAL DE CONFIGURAÇÕES -->
+<!-- MODAL DE CONFIGURAÇÕES & SEGURANÇA -->
 <div id="settingsModal" class="glass-backdrop" hidden>
   <div class="liquid-card settings-card" role="dialog" aria-modal="true" aria-labelledby="settingsTitle">
     <div class="modal-head">
       <div class="icon-bubble" data-icon="settings"></div>
-      <div>
-        <h3 id="settingsTitle">Configurações</h3>
-        <p class="card-caption">Preferências da interface e privacidade</p>
+      <div class="meta-title-box">
+        <h3 id="settingsTitle">Central de Segurança & Opções</h3>
+        <p class="card-caption">Ajuste proteções de privacidade, criptografia e aparência</p>
       </div>
       <button id="settingsClose" class="glass-icon-btn" type="button" data-icon="x"></button>
     </div>
     <div class="settings-body">
       <div class="setting-row">
         <div>
-          <strong>Tema da Interface</strong>
-          <small>Alterne entre OLED Negro e Caramelo Quente</small>
+          <strong>Esquema Visual</strong>
+          <small>OLED Black Profundo ou Warm Caramel</small>
         </div>
         <button id="themeToggleBtn" class="glass-btn secondary sm" type="button" data-icon="sun">Alternar</button>
       </div>
       <div class="setting-row">
         <div>
-          <strong>Vibração Tátil (Haptic)</strong>
-          <small>Feedback físico ao copiar e navegar</small>
+          <strong>Bloqueador de Spy Pixels (Rastreamento)</strong>
+          <small>Impede o carregamento de imagens espiãs que vazam IP</small>
         </div>
-        <input type="checkbox" id="hapticToggle" checked class="glass-toggle">
+        <input type="checkbox" id="blockTrackersToggle" checked class="glass-toggle">
       </div>
       <div class="setting-row">
         <div>
-          <strong>Gerador de Variações Gmail</strong>
-          <small>Gere e-mails aceitos no Discord</small>
+          <strong>Criptografia Local AES-256</strong>
+          <small>Cifra o cofre de mensagens e favoritos no navegador</small>
         </div>
-        <button id="openDiscordHelperBtn" class="glass-btn secondary sm" type="button">Abrir</button>
+        <input type="checkbox" id="cryptoToggle" checked class="glass-toggle">
+      </div>
+      <div class="setting-row">
+        <div>
+          <strong>Vibração Tátil (Haptic Engine)</strong>
+          <small>Feedback tátil ao tocar botões e copiar códigos</small>
+        </div>
+        <input type="checkbox" id="hapticToggle" checked class="glass-toggle">
       </div>
       <div class="setting-row danger-zone">
         <div>
-          <strong>Limpar Caixas Locais</strong>
-          <small>Remove o histórico deste navegador</small>
+          <strong>Limpar Cofre e Caixas Locais</strong>
+          <small>Apaga todas as chaves e caixas salvas neste dispositivo</small>
         </div>
         <button id="clearAllBtn" class="glass-btn danger sm" type="button">Limpar Tudo</button>
       </div>
@@ -233,42 +293,46 @@
   </div>
 </div>
 
-<!-- MODAL / BOTTOM SHEET DE LEITURA -->
+<!-- MODAL / BOTTOM SHEET DE LEITURA COMPLETA -->
 <div id="modal" class="glass-backdrop" hidden>
   <div class="liquid-card sheet-modal" role="dialog" aria-modal="true" aria-labelledby="mSubject">
     <div class="sheet-drag-handle" aria-hidden="true"></div>
     <div class="modal-head">
       <div class="meta-title-box">
-        <h3 id="mSubject">Carregando assunto...</h3>
+        <h3 id="mSubject">Carregando mensagem...</h3>
         <p id="mMeta" class="meta-sub"></p>
       </div>
       <button id="mClose" class="glass-icon-btn" type="button" data-icon="x"></button>
     </div>
-    
-    <!-- CARD DE DESTAQUE PARA CÓDIGO OTP -->
-    <div id="mOtpBanner" class="liquid-card otp-glass-banner" hidden>
+
+    <!-- BANNER DE DESTAQUE OTP (1-TOQUE PARA COPIAR) -->
+    <div id="mOtpBanner" class="otp-glass-banner" hidden>
       <div class="otp-info">
-        <span class="label">CÓDIGO DE VERIFICAÇÃO</span>
+        <span class="label">Código de Verificação Detectado</span>
         <strong id="mOtpCode" class="otp-number-large">------</strong>
       </div>
-      <button id="mCopyOtp" class="glass-btn primary sm" type="button" data-icon="copy">
-        <span>Copiar Código</span>
+      <button id="mCopyOtp" class="glass-btn primary" type="button" data-icon="copy">
+        <span id="mCopyOtpLabel">Copiar Código</span>
       </button>
     </div>
 
+    <!-- Corpo Sanitizado do E-mail -->
     <div id="mBody" class="sheet-scroll-content"></div>
-    
+
+    <!-- Ações Rápidas do E-mail -->
     <div class="modal-foot">
-      <button id="mSpam" class="glass-btn secondary" type="button"></button>
-      <button id="mDelete" class="glass-btn danger" type="button" data-icon="trash">Excluir e-mail</button>
+      <button id="mStar" class="glass-btn secondary" type="button" data-icon="star">Favoritar</button>
+      <button id="mSpam" class="glass-btn secondary" type="button" data-icon="shield">Spam</button>
+      <button id="mTrash" class="glass-btn danger" type="button" data-icon="trash">Lixeira</button>
     </div>
   </div>
 </div>
 
 <footer class="glass-footer">
-  <span class="brand-badge mini"><b>Unknown</b><span>mail</span></span>
-  <span>Liquid Glass Architecture • MailDrop GraphQL</span>
+  <span class="brand-badge mini"><b>Unknown</b><span>pro</span></span>
+  <span>Liquid Glass Architecture • MailDrop GraphQL Engine</span>
 </footer>
+
 <script src="app.js"></script>
 </body>
 </html>

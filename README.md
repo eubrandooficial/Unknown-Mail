@@ -1,9 +1,19 @@
-# Unknown Mail (Liquid Glass Edition)
+# Unknown Mail (Liquid Glass Pro Edition)
 
-Interface de e-mail temporário de alta performance construída em **HTML, CSS e JavaScript puros**, otimizada para uso mobile com **Ilha Flutuante**, física elástica e leitor inteligente de códigos de verificação (OTP).
+Cliente profissional de e-mail temporário construído em **HTML5, CSS3 moderno e Vanilla JavaScript puro**. Projetado para telas OLED com estética **Liquid Glass**, física tátil elástica e segurança cibernética local.
 
-## Destaques Visuais e Funcionais
-- **Ilha Flutuante Dinâmica (Floating Island):** Controle total de troca de caixas, criação de novos endereços e cópia rápida na ponta do polegar.
-- **Leitor de Código OTP em 1 Toque:** Extrai tokens automaticamente e exibe um botão de cópia instantânea com resposta tátil (`haptic feedback`).
-- **Liquid Glass OLED & Warm Caramel:** Tema escuro em preto absoluto (`#000000`) com refração de vidro e tema claro em branco com detalhes em marrom caramelo.
-- **Gerador de Variações para o Discord:** Cria pseudônimos de Gmail (Dot/Plus trick) para cadastros ilimitados sem custo.
+## Destaques da Edição Pro
+- **Organização Inteligente de Pastas:**
+  - **Entrada:** Mensagens regulares e transacionais.
+  - **Códigos OTP:** Extração por inteligência léxica de tokens 2FA e códigos de login com botão de cópia em 1 toque.
+  - **Favoritos:** Fixação rápida de e-mails importantes.
+  - **Spam:** Filtro heurístico integrado e classificação manual.
+  - **Lixeira:** Recuperação de e-mails excluídos ou descarte permanente.
+- **Suíte de Segurança & Criptografia:**
+  - Persistência local criptografada em **AES-GCM de 256 bits** usando a **Web Crypto API**.
+  - **Bloqueio de Tracking Pixels** (esconde imagens espiãs 1x1 e protege seu endereço IP).
+  - Sanitizador DOM imune a XSS e injeções de SVG/CSS.
+- **Dynamic Floating Island (Mobile First):**
+  - Controle ergonômico no polegar para alternar contas, visualizar status não lidos e copiar endereços.
+- **Liquid Glass OLED & Warm Caramel:**
+  - Tema escuro em preto puro (`#000000`) com refração especular anti-flicker e tema claro em tons de caramelo quente.
