@@ -1,12 +1,12 @@
-// Previne frames e aplica tema escuro OLED imediatamente
+// Previne frames e aplica o tema OLED ou Caramelo antes da primeira renderização
 if (window.top !== window.self) {
   document.documentElement.hidden = true;
-  throw new Error('Incorporação em frame bloqueada.');
+  throw new Error('Frames bloqueados.');
 }
 
 (function () {
   let saved = null;
-  try { saved = localStorage.getItem('voltz:theme'); } catch { /* Storage restrito */ }
+  try { saved = localStorage.getItem('voltz:theme'); } catch {}
   const dark = matchMedia('(prefers-color-scheme: dark)').matches;
   const root = document.documentElement;
   root.dataset.theme = saved === 'light' || saved === 'dark' ? saved : (dark ? 'dark' : 'light');
@@ -21,17 +21,16 @@ const ICONS = {
   unknown: 'M21 12a9 9 0 1 1-18 0 9 9 0 0 1 18 0z M9.5 9.5a2.6 2.6 0 1 1 4 2.2c-1 .6-1.5 1.1-1.5 2.1 M12 17v.5',
   bolt: 'M13 2 4 14h7l-1 8 10-13h-7z',
   copy: 'M9 9h11v11H9z M5 15H4V4h11v1',
-  check: 'M4 12l5 5L20 6',
   plus: 'M12 5v14 M5 12h14',
   trash: 'M4 7h16 M9 7V4h6v3 M6 7l1 13h10l1-13 M10 11v5 M14 11v5',
   back: 'M19 12H5 M11 6l-6 6 6 6',
   sun: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0z M12 2v2 M12 20v2 M2 12h2 M20 12h2 M5 5l1.5 1.5 M17.5 17.5 19 19 M19 5l-1.5 1.5 M6.5 17.5 5 19',
   moon: 'M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z',
   mail: 'M3 5h18v14H3z M3 6l9 7 9-7',
-  refresh: 'M20 11a8 8 0 0 0-14-4L4 9 M4 4v5h5 M4 13a8 8 0 0 0 14 4l2-2 M20 20v-5h-5',
   x: 'M6 6l12 12 M18 6 6 18',
   chevron: 'M6 9l6 6 6-6',
-  sparkle: 'M12 3v4 M12 17v4 M3 12h4 M17 12h4 M6 6l2.5 2.5 M15.5 15.5 18 18 M18 6l-2.5 2.5 M8.5 15.5 6 18'
+  sparkle: 'M12 3v4 M12 17v4 M3 12h4 M17 12h4 M6 6l2.5 2.5 M15.5 15.5 18 18 M18 6l-2.5 2.5 M8.5 15.5 6 18',
+  settings: 'M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6z M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z'
 };
 
 function icon(name) {
