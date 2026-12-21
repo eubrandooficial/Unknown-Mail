@@ -1,4 +1,4 @@
-/* ============ UNKNOWN MAIL · LIQUID GLASS PRO v4 ============
+/* ============ UNKNOWN MAIL · LIQUID GLASS PRO v4.1 (MOBILE FIX) ============
    Escuro: OLED Black (#000000) + Vidro Líquido Especular
    Claro: Warm Caramel (#fffcf7) + Acabamentos de Mel Quente
    Regras Anti-Flicker: sem backdrop aninhado, transições elásticas por transform.
@@ -14,7 +14,7 @@
 
   --surface-glass: rgba(255, 255, 255, .05);
   --surface-glass-active: rgba(255, 255, 255, .11);
-  --surface-strong: rgba(18, 18, 20, .88);
+  --surface-strong: rgba(18, 18, 20, .90);
   --surface-elevated: rgba(255, 255, 255, .035);
   --sheen: radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, .12), transparent 55%);
 
@@ -70,7 +70,7 @@
 
   --display: 'Bricolage Grotesque', system-ui, sans-serif;
   --body: 'Plus Jakarta Sans', system-ui, sans-serif;
-  --gutter: clamp(16px, 4vw, 36px);
+  --gutter: clamp(14px, 4vw, 36px);
   --header-h: 70px;
 }
 
@@ -84,7 +84,7 @@
 
   --surface-glass: rgba(255, 255, 255, .65);
   --surface-glass-active: rgba(255, 255, 255, .95);
-  --surface-strong: rgba(255, 250, 243, .92);
+  --surface-strong: rgba(255, 250, 243, .94);
   --surface-elevated: rgba(255, 255, 255, .82);
   --sheen: radial-gradient(130% 100% at 0% 0%, rgba(255, 255, 255, 1), transparent 55%);
 
@@ -147,7 +147,7 @@ body {
 a { color: inherit; text-decoration: none; }
 button, input { font: inherit; color: inherit; }
 button { cursor: pointer; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-input { font-size: 15px; }
+input { font-size: 16px; /* evita zoom automático no iOS */ }
 ::selection { background: var(--accent); color: var(--accent-ink); }
 :focus-visible { outline: none; box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--accent); border-radius: var(--radius-sm); }
 .mono { font-family: ui-monospace, 'SF Mono', Menlo, Consolas, monospace; }
@@ -344,7 +344,7 @@ details[open] summary .icon { transform: rotate(180deg); }
 details p { margin-top: 12px; color: var(--text-muted); font-size: .94rem; }
 
 /* ====================================================
-   PAINEL DA APLICAÇÃO (LAYOUT PROFISSIONAL DE 3 COLUNAS)
+   PAINEL DA APLICAÇÃO (DESKTOP: 2 COLUNAS)
    ==================================================== */
 .app-viewport {
   max-width: 1400px; margin: 0 auto;
@@ -397,7 +397,7 @@ details p { margin-top: 12px; color: var(--text-muted); font-size: .94rem; }
 .account-card-btn.active { border-color: var(--line-specular); color: var(--text); background: var(--sheen), var(--surface-glass-active); }
 
 /* Barra Superior de Ações da Caixa Ativa */
-.main-content { min-width: 0; display: flex; flex-direction: column; gap: 14px; }
+.main-content { min-width: 0; display: flex; flex-direction: column; gap: 12px; }
 .mailbox-toolbar {
   display: flex; align-items: center; justify-content: space-between; gap: 12px;
   padding: 16px 20px; flex-wrap: wrap;
@@ -408,13 +408,16 @@ details p { margin-top: 12px; color: var(--text-muted); font-size: .94rem; }
   display: grid; place-items: center; font-weight: 800; font-family: var(--display); font-size: 1.1rem;
   box-shadow: var(--btn-gloss); flex: none;
 }
-.mailbox-titles { min-width: 0; }
-.mailbox-status-line { display: flex; align-items: center; gap: 6px; font-size: .74rem; color: var(--text-muted); font-weight: 700; text-transform: uppercase; letter-spacing: .05em; }
+.mailbox-titles { min-width: 0; flex: 1; }
+.mailbox-status-line {
+  display: flex; align-items: center; gap: 6px; font-size: .72rem; color: var(--text-muted);
+  font-weight: 700; text-transform: uppercase; letter-spacing: .05em; white-space: nowrap;
+}
 .active-address-text {
   font-family: ui-monospace, 'SF Mono', Menlo, monospace; font-weight: 700;
-  font-size: clamp(.95rem, 2.5vw, 1.24rem); overflow-wrap: anywhere;
+  font-size: clamp(.92rem, 2.2vw, 1.22rem); overflow-wrap: anywhere; line-height: 1.3;
 }
-.mailbox-actions { display: flex; gap: 8px; align-items: center; }
+.mailbox-actions { display: flex; gap: 8px; align-items: center; flex: none; }
 
 /* Barra de Abas e Pesquisa */
 .content-controls { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
@@ -477,11 +480,27 @@ details p { margin-top: 12px; color: var(--text-muted); font-size: .94rem; }
   display: grid; place-items: center; transition: color .2s, transform .3s;
 }
 .msg-liquid-row .msg-star-btn.starred { color: var(--star); }
-.msg-liquid-row .msg-star-btn:hover { color: var(--star); transform: scale(1.15); }
+@media (hover: hover) {
+  .msg-liquid-row .msg-star-btn:hover { color: var(--star); transform: scale(1.15); }
+}
 
 /* Vazio & Carregamento */
-.empty-hero { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; padding: 50px 20px; color: var(--text-muted); }
-.empty-hero .icon { width: 52px; height: 52px; padding: 14px; border-radius: 18px; background: var(--sheen), var(--accent-bubble); color: var(--accent); margin-bottom: 6px; border: 1px solid var(--line-glass); }
+.empty-hero {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; text-align: center; padding: 46px 20px; color: var(--text-muted);
+  border-radius: var(--radius-lg);
+  background: var(--sheen), var(--surface-elevated);
+  border: 1px dashed var(--line-glass);
+  box-shadow: var(--shadow-liquid);
+}
+.empty-hero .icon {
+  width: 50px; height: 50px; padding: 13px; border-radius: 16px;
+  background: var(--sheen), var(--accent-bubble); color: var(--accent);
+  margin-bottom: 6px; border: 1px solid var(--line-glass);
+}
+.empty-hero strong, .empty-hero h3 { color: var(--text); font-family: var(--display); font-size: 1.1rem; }
+.empty-hero p { font-size: .88rem; max-width: 26em; }
+
 .dots { display: inline-flex; gap: 6px; padding: 10px; }
 .dots i { width: 8px; height: 8px; border-radius: 50%; background: var(--accent); animation: bounceDots 1s infinite; }
 .dots i:nth-child(2) { animation-delay: .15s; }
@@ -616,37 +635,208 @@ details p { margin-top: 12px; color: var(--text-muted); font-size: .94rem; }
 .reveal { opacity: 0; transform: translateY(24px); transition: opacity .7s var(--ease), transform .85s var(--spring); }
 .reveal.in { opacity: 1; transform: none; }
 
-/* Adaptação Mobile */
+/* ====================================================
+   MOBILE & TABLET (<= 960px) — REDESIGN
+   ==================================================== */
 @media (max-width: 960px) {
-  :root { --header-h: 62px; }
-  .hero-wrap { grid-template-columns: 1fr; }
+  :root {
+    --header-h: 56px;
+    --gutter: 14px;
+  }
+
+  /* Header compacto */
+  .glass-header {
+    gap: 8px;
+    padding: 8px max(14px, env(safe-area-inset-right)) 8px max(14px, env(safe-area-inset-left));
+  }
+  .brand-badge { font-size: 1.08rem; gap: 6px; }
+  .brand-badge[data-icon] .icon { width: 1.35em; height: 1.35em; }
+  .glass-header .glass-btn { min-height: 36px; padding: 6px 12px; font-size: .82rem; }
+  .glass-header .glass-icon-btn { width: 36px; height: 36px; }
+
+  /* Home & grids */
+  .hero-wrap { grid-template-columns: 1fr; padding-top: 28px; }
   .cards-grid { grid-template-columns: 1fr; }
   .nav-pills { display: none; }
   .desktop-sidebar { display: none; }
-  .app-viewport { grid-template-columns: 1fr; padding-bottom: 120px; }
-  .mobile-folder-tabs { display: flex; }
+  .glass-footer { flex-direction: column; gap: 8px; text-align: center; }
+
+  /* App container */
+  .app-viewport {
+    grid-template-columns: 1fr;
+    padding: 12px var(--gutter) 116px;
+    gap: 12px;
+  }
+  .main-content { gap: 10px; }
+
+  /* TOOLBAR: agora empilhada (e-mail em cima, ações embaixo) */
+  .mailbox-toolbar {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    padding: 14px;
+    border-radius: var(--radius-md);
+  }
+  .mailbox-details {
+    width: 100%;
+    align-items: center;
+    gap: 12px;
+  }
+  .mailbox-avatar {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    font-size: 1rem;
+  }
+  .mailbox-titles { flex: 1; min-width: 0; }
+  .mailbox-status-line {
+    font-size: .68rem;
+    white-space: nowrap;
+    gap: 5px;
+  }
+  .active-address-text {
+    font-size: clamp(.82rem, 3.4vw, .98rem);
+    line-height: 1.3;
+    word-break: break-all;
+  }
+  .mailbox-actions {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .mailbox-actions .glass-btn {
+    flex: 1;
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: .86rem;
+  }
+  .mailbox-actions .glass-icon-btn {
+    width: 40px; height: 40px;
+  }
+
+  /* Abas em pílulas compactas com scroll suave */
+  .content-controls { gap: 8px; }
+  .mobile-folder-tabs {
+    display: flex;
+    width: 100%;
+    gap: 6px;
+    padding: 2px 2px 4px;
+    scroll-snap-type: x proximity;
+    -webkit-overflow-scrolling: touch;
+    mask-image: linear-gradient(to right, #000 0%, #000 calc(100% - 24px), transparent 100%);
+  }
+  .mobile-folder-tabs .folder-pill {
+    width: auto;
+    flex: 0 0 auto;
+    min-height: 36px;
+    padding: 6px 13px;
+    font-size: .82rem;
+    gap: 6px;
+    scroll-snap-align: start;
+    background: var(--surface-glass);
+    border: 1px solid var(--line-glass);
+  }
+  .mobile-folder-tabs .folder-pill .pill-count {
+    min-width: 20px;
+    padding: 1px 6px;
+    font-size: .7rem;
+  }
+
+  /* Busca mais enxuta */
+  .search-box-wrap { width: 100%; min-width: 0; flex: 1 0 100%; }
+  .search-bar-input {
+    min-height: 40px;
+    padding: 8px 14px;
+    font-size: .88rem;
+  }
+
+  /* Estado vazio contido num card */
+  .empty-hero {
+    padding: 36px 18px;
+    border-radius: var(--radius-md);
+  }
+
+  /* Ilha flutuante mais equilibrada */
+  .floating-island {
+    width: min(calc(100vw - 24px), 420px);
+    padding: 6px 8px;
+    gap: 6px;
+    justify-content: space-between;
+  }
+  .island-chip {
+    flex: 1 1 auto;
+    max-width: none;
+    min-width: 0;
+    height: 40px;
+    padding: 4px 10px 4px 4px;
+  }
+  .island-avatar { width: 28px; height: 28px; font-size: .76rem; }
+  .island-address { font-size: .82rem; }
+  .island-action-btn { width: 38px; height: 38px; }
+  #islandNewBtn { width: 40px; height: 40px; }
 }
 
+/* ====================================================
+   CELULARES (<= 560px)
+   ==================================================== */
 @media (max-width: 560px) {
-  .mailbox-toolbar { padding: 12px 14px; }
-  .msg-liquid-row {
-    grid-template-columns: 38px minmax(0, 1fr) auto;
-    grid-template-areas:
-      "av who star"
-      "av subj star"
-      "tags tags star"
-      "date date star";
-    padding: 10px 12px;
-  }
-  .msg-liquid-row .msg-avatar { width: 38px; height: 38px; }
   .glass-backdrop { align-items: end; padding: 0; }
   .sheet-modal, .settings-card {
-    width: 100%; max-height: 92vh; border-radius: 26px 26px 0 0;
+    width: 100%;
+    max-height: 92dvh;
+    border-radius: 26px 26px 0 0;
     padding: 16px 16px max(20px, env(safe-area-inset-bottom));
   }
   .sheet-drag-handle { display: block; }
   .otp-glass-banner { flex-direction: column; align-items: flex-start; }
   .otp-glass-banner .glass-btn { width: 100%; }
+
+  /* Linha de mensagem mais compacta: data vai para o rodapé junto às tags */
+  .msg-liquid-row {
+    grid-template-columns: 40px minmax(0, 1fr) 34px;
+    grid-template-areas:
+      "av who star"
+      "av subj star"
+      "av tags date";
+    column-gap: 10px;
+    row-gap: 3px;
+    padding: 10px 12px;
+    min-height: 60px;
+  }
+  .msg-liquid-row .msg-avatar {
+    width: 40px; height: 40px;
+    border-radius: 12px;
+    align-self: start;
+  }
+  .msg-liquid-row .msg-who { font-size: .84rem; }
+  .msg-liquid-row .msg-subj { font-size: .88rem; }
+  .msg-liquid-row .msg-date {
+    justify-self: end;
+    align-self: center;
+    font-size: .7rem;
+  }
+  .msg-liquid-row .msg-star-btn {
+    align-self: center;
+    justify-self: center;
+    width: 32px; height: 32px;
+  }
+  .msg-liquid-row .msg-tags {
+    margin-top: 0;
+    gap: 4px;
+    align-self: center;
+  }
+  .otp-badge-tag { font-size: .72rem; padding: 2px 7px; }
+  .category-badge { font-size: .66rem; padding: 2px 6px; }
+}
+
+/* Desativa efeitos de hover "grudados" no toque */
+@media (hover: none) {
+  .glass-btn:hover,
+  .glass-icon-btn:hover,
+  .msg-liquid-row:hover,
+  .glass-btn.primary:hover {
+    transform: none;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
