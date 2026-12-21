@@ -8,7 +8,8 @@ const K = {
   last: 'voltz:lastCreation',
   theme: 'voltz:theme',
   haptic: 'voltz:haptic',
-  gmail: 'voltz:gmailAlias'
+  gmail: 'voltz:gmailAlias',
+  spam: 'voltz:spam'
 };
 const COOLDOWN = 10 * 60 * 1000;
 
@@ -17,6 +18,7 @@ const state = {
   msgs: [],
   known: new Set(),
   read: new Set(),
+  spam: new Set(),
   ctl: null,
   timer: 0,
   busy: false,
@@ -26,6 +28,7 @@ const state = {
   loading: false,
   creating: false,
   modalCtl: null,
+  modalReturnFocus: null,
   confirming: false
 };
 const live = new Set();
@@ -34,17 +37,55 @@ const $ = id => document.getElementById(id);
 function el(tag, props = {}, ...kids) {
   const node = document.createElement(tag);
   for (const [k, v] of Object.entries(props)) {
+    if (v == null || v === false) continue;
     if (k === 'class') node.className = v;
     else if (k === 'text') node.textContent = v;
     else if (k === 'onclick') node.addEventListener('click', v);
     else node.setAttribute(k, v);
   }
-  node.append(...kids);
+  node.append(...kids.filter(k => k != null && k !== false));
   return node;
 }
 const btn = (iconName, label, onclick, cls = '') =>
   el('button', { class: cls || 'glass-btn', type: 'button', onclick }, icon(iconName), label);
 const dots = () => el('span', { class: 'dots', 'aria-label': 'carregando' }, el('i'), el('i'), el('i'));
+
+/* ---------- Hidratação de ícones SVG em [data-icon] ----------
+   Essencial: o HTML usa data-icon em vários elementos estáticos.
+   Sem isso, todos ficam sem ícone. */
+function hydrateIcons(root = document) {
+  root.querySelectorAll('[data-icon]').forEach(node => {
+    if (node.dataset.iconReady) return;
+    const name = node.dataset.icon;
+    if (!name || !ICONS[name]) return;
+    const svg = icon(name);
+    node.dataset.iconReady = '1';
+    // prepend: ícone antes do texto (botões, brand, summary) ou como único filho (icon-bubble, icon-only)
+    node.insertBefore(svg, node.firstChild);
+  });
+}
+
+/* ---------- Clipboard com fallback ---------- */
+async function copyText(text) {
+  if (!text) return false;
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { await navigator.clipboard.writeText(text); return true; } catch {}
+  }
+  try {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '-1000px';
+    ta.style.opacity = '0';
+    document.body.append(ta);
+    ta.select();
+    ta.setSelectionRange(0, text.length);
+    const ok = document.execCommand('copy');
+    ta.remove();
+    return ok;
+  } catch { return false; }
+}
 
 /* ---------- Haptic & Notificações ---------- */
 function haptic(ms = 25) {
@@ -79,6 +120,17 @@ function accounts() {
 }
 const saveAccounts = list => store.set(K.accounts, JSON.stringify(list));
 const getAccount = id => accounts().find(a => a.id === id);
+
+/* ---------- Spam local (por ID de mensagem) ---------- */
+function loadSpam() {
+  try {
+    const arr = JSON.parse(store.get(K.spam) || '[]');
+    if (Array.isArray(arr)) state.spam = new Set(arr.filter(x => typeof x === 'string'));
+  } catch {}
+}
+function saveSpam() {
+  store.set(K.spam, JSON.stringify([...state.spam]));
+}
 
 /* ---------- Geração de Credenciais ---------- */
 function randomString(chars, n) {
@@ -165,13 +217,18 @@ function tick() {
   const label = rem ? `Aguarde ${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}` : 'Novo e-mail';
   const newBtn = $('new');
   if (newBtn) {
-    $('newLabel').textContent = state.creating ? 'Criando...' : label;
+    const lbl = $('newLabel');
+    if (lbl) lbl.textContent = state.creating ? 'Criando...' : label;
     newBtn.disabled = state.creating || rem > 0;
   }
   const bar = $('bar');
   if (bar) bar.style.transform = `scaleX(${rem ? rem / COOLDOWN : 0})`;
   const islandNew = $('islandNewBtn');
-  if (islandNew) islandNew.style.opacity = (state.creating || rem > 0) ? '0.4' : '1';
+  if (islandNew) {
+    const off = state.creating || rem > 0;
+    islandNew.disabled = off;
+    islandNew.style.opacity = off ? '0.4' : '1';
+  }
 }
 
 async function create() {
@@ -282,7 +339,7 @@ async function poll() {
   }
 }
 
-/* ---------- Ilha Flutuante (Floating Dynamic Island) ---------- */
+/* ---------- Ilha Flutuante ---------- */
 function updateIsland() {
   const acc = getAccount(state.active);
   const addrEl = $('islandAddress');
@@ -293,6 +350,7 @@ function updateIsland() {
     if (addrEl) addrEl.textContent = 'Sem e-mail';
     if (avatarEl) avatarEl.textContent = '-';
     if (dotEl) dotEl.hidden = true;
+    renderIslandMenu();
     return;
   }
 
@@ -308,7 +366,12 @@ function updateIsland() {
 function renderIslandMenu() {
   const list = $('islandAccountsList');
   if (!list) return;
-  list.replaceChildren(...accounts().map(a => {
+  const accs = accounts();
+  if (!accs.length) {
+    list.replaceChildren(el('li', { style: 'padding: 14px; text-align: center; color: var(--text-muted); font-size: .88rem;', text: 'Nenhuma caixa criada' }));
+    return;
+  }
+  list.replaceChildren(...accs.map(a => {
     const active = a.id === state.active;
     return el('li', {},
       el('button', {
@@ -316,7 +379,7 @@ function renderIslandMenu() {
         class: 'account-card-btn' + (active ? ' active' : ''),
         onclick: () => {
           select(a.id);
-          $('islandMenu').hidden = true;
+          const m = $('islandMenu'); if (m) m.hidden = true;
         }
       },
       icon('mail'),
@@ -327,7 +390,9 @@ function renderIslandMenu() {
 
 /* ---------- Interface & Renderização ---------- */
 function renderSidebar() {
-  $('accounts').replaceChildren(...accounts().map(a => {
+  const host = $('accounts');
+  if (!host) return;
+  host.replaceChildren(...accounts().map(a => {
     const b = el('button', {
       type: 'button',
       class: 'account-card-btn' + (a.id === state.active ? ' active' : ''),
@@ -342,6 +407,15 @@ function empty(title, hint) {
   return el('div', { class: 'empty-hero' }, icon('mail'), el('h3', { text: title }), el('p', { text: hint }));
 }
 
+function errorState(message, retryFn) {
+  return el('div', { class: 'empty-hero', style: 'padding: clamp(30px, 6vw, 50px) 20px;' },
+    icon('mail'),
+    el('h3', { text: 'Algo deu errado' }),
+    el('p', { text: message }),
+    retryFn ? btn('back', 'Tentar novamente', retryFn, 'glass-btn secondary sm') : null
+  );
+}
+
 function render() {
   renderSidebar();
   const acc = getAccount(state.active);
@@ -352,12 +426,8 @@ function render() {
   }
 
   const copy = btn('copy', 'Copiar', async () => {
-    try {
-      await navigator.clipboard.writeText(acc.address);
-      notify('Endereço copiado!');
-    } catch {
-      notify('Copie o endereço manualmente.');
-    }
+    const ok = await copyText(acc.address);
+    notify(ok ? 'Endereço copiado!' : 'Copie o endereço manualmente.');
   }, 'glass-btn primary sm');
 
   const askDelete = btn('trash', 'Excluir', () => { state.confirming = true; render(); }, 'glass-btn danger sm');
@@ -376,7 +446,7 @@ function render() {
   if (state.confirming) {
     parts.push(el('div', { class: 'liquid-card', style: 'padding: 16px; border: 1px dashed var(--danger);' },
       el('p', { text: 'Deseja remover este e-mail do histórico deste navegador?' }),
-      el('div', { style: 'display:flex; gap:10px; margin-top:10px;' },
+      el('div', { style: 'display:flex; gap:10px; margin-top:10px; flex-wrap:wrap;' },
         btn('trash', 'Sim, excluir', () => removeAccount(acc.id), 'glass-btn danger sm'),
         btn('back', 'Cancelar', () => { state.confirming = false; render(); }, 'glass-btn secondary sm'))));
   }
@@ -403,6 +473,7 @@ const FOLDERS = [
 ];
 
 function folderOf(m) {
+  if (state.spam.has(m.id)) return 'spam';
   if (m.otp) return 'codes';
   const text = (m.subject || '').toLowerCase();
   if (/c[oó]digo|\bcode\b|verif|confirm|ativ[ae]|\botp\b|pin\b/i.test(text)) return 'codes';
@@ -412,7 +483,9 @@ function folderOf(m) {
 }
 
 function renderFolders() {
-  $('folders').replaceChildren(...FOLDERS.map(([key, label, iconName]) => {
+  const host = $('folders');
+  if (!host) return;
+  host.replaceChildren(...FOLDERS.map(([key, label, iconName]) => {
     const unread = state.msgs.filter(m => folderOf(m) === key && !state.read.has(m.id)).length;
     const b = el('button', {
       type: 'button',
@@ -510,13 +583,15 @@ async function openMessage(m) {
   const ctl = state.modalCtl = new AbortController();
   haptic(30);
 
+  state.modalReturnFocus = document.activeElement;
   $('mSubject').textContent = m.subject || '(sem assunto)';
   $('mMeta').textContent = `${m.from.address} • ${dateStr(m.createdAt)}`;
   $('mBody').replaceChildren(dots());
   $('mOtpBanner').hidden = true;
 
-  $('mSpam').textContent = folderOf(m) === 'spam' ? 'Mover p/ Entrada' : 'Marcar Spam';
-  $('mSpam').onclick = () => { closeModal(); };
+  const isSpam = state.spam.has(m.id);
+  $('mSpam').textContent = isSpam ? 'Mover p/ Entrada' : 'Marcar Spam';
+  $('mSpam').onclick = () => toggleSpam(m);
   $('mDelete').onclick = () => deleteMessage(id, m.id);
 
   $('modal').hidden = false;
@@ -545,38 +620,53 @@ async function openMessage(m) {
 
     const full = data?.message || { data: 'Mensagem vazia.' };
     const otpFound = m.otp || extractOtpCode(full.data) || extractOtpCode(full.html);
-    
+
     if (otpFound) {
       $('mOtpCode').textContent = otpFound;
       $('mOtpBanner').hidden = false;
       $('mCopyOtp').onclick = async () => {
-        try {
-          await navigator.clipboard.writeText(otpFound);
-          notify(`Código ${otpFound} copiado!`);
-        } catch {
-          notify(`Código: ${otpFound}`);
-        }
+        const ok = await copyText(otpFound);
+        notify(ok ? `Código ${otpFound} copiado!` : `Código: ${otpFound}`);
       };
     }
 
     if (full.html && full.html.trim()) {
       $('mBody').replaceChildren(sanitize(full.html));
     } else {
-      $('mBody').replaceChildren(el('pre', { style: 'white-space:pre-wrap;', text: full.data || 'Sem texto.' }));
+      $('mBody').replaceChildren(el('pre', { style: 'white-space:pre-wrap; font-family: inherit;', text: full.data || 'Sem texto.' }));
     }
   } catch (e) {
     if (ctl !== state.modalCtl || e.name === 'AbortError') return;
-    $('mBody').replaceChildren(el('p', { style: 'color:var(--danger);', text: 'Erro ao abrir a mensagem.' }));
+    $('mBody').replaceChildren(errorState('Não foi possível carregar a mensagem.', () => openMessage(m)));
   }
 }
 
+function toggleSpam(m) {
+  if (state.spam.has(m.id)) {
+    state.spam.delete(m.id);
+    notify('Movido para a entrada.');
+  } else {
+    state.spam.add(m.id);
+    notify('Marcado como spam.');
+  }
+  saveSpam();
+  haptic(35);
+  closeModal();
+}
+
 function closeModal() {
-  if ($('modal').hidden) return;
   state.modalCtl?.abort();
   state.modalCtl = null;
-  $('modal').hidden = true;
-  $('mBody').replaceChildren();
-  renderList();
+  $('mOtpBanner').hidden = true;
+  if (!$('modal').hidden) {
+    $('modal').hidden = true;
+    $('mBody').replaceChildren();
+    renderList();
+    if (state.modalReturnFocus && state.modalReturnFocus.isConnected) {
+      try { state.modalReturnFocus.focus(); } catch {}
+    }
+    state.modalReturnFocus = null;
+  }
 }
 
 async function deleteMessage(mailbox, messageId) {
@@ -591,6 +681,9 @@ async function deleteMessage(mailbox, messageId) {
       state.ctl?.signal
     );
     state.msgs = state.msgs.filter(x => x.id !== messageId);
+    state.read.delete(messageId);
+    state.spam.delete(messageId);
+    saveSpam();
     closeModal();
     renderList();
     notify('Mensagem excluída.');
@@ -615,6 +708,7 @@ function setupDiscordHomeHelper() {
     const val = (input.value || '').trim();
     if (!val.includes('@gmail.com')) {
       notify('Digite um e-mail @gmail.com válido');
+      input.focus();
       return;
     }
     const [user] = val.split('@');
@@ -633,10 +727,9 @@ function setupDiscordHomeHelper() {
 
   copyBtn.onclick = async () => {
     const text = resText.textContent;
-    if (text) {
-      await navigator.clipboard.writeText(text);
-      notify('E-mail copiado! Cole no cadastro do Discord.');
-    }
+    if (!text) return;
+    const ok = await copyText(text);
+    notify(ok ? 'E-mail copiado! Cole no cadastro do Discord.' : 'Copie manualmente o e-mail exibido.');
   };
 }
 
@@ -683,6 +776,9 @@ function setupSettings() {
     if (confirm('Tem certeza? Isso apagará todas as caixas salvas neste navegador.')) {
       store.set(K.accounts, '[]');
       store.set(K.active, '');
+      store.set(K.spam, '[]');
+      state.spam = new Set();
+      state.read = new Set();
       select(null);
       close();
       notify('Histórico limpo com sucesso.');
@@ -717,12 +813,8 @@ function setupIslandEvents() {
   copyBtn?.addEventListener('click', async () => {
     const acc = getAccount(state.active);
     if (!acc) return;
-    try {
-      await navigator.clipboard.writeText(acc.address);
-      notify('Endereço copiado!');
-    } catch {
-      notify('Copie o endereço manualmente.');
-    }
+    const ok = await copyText(acc.address);
+    notify(ok ? 'Endereço copiado!' : 'Copie o endereço manualmente.');
   });
 
   document.addEventListener('click', e => {
@@ -733,22 +825,24 @@ function setupIslandEvents() {
 }
 
 /* ---------- Inicialização Geral ---------- */
-$('new').onclick = () => create();
-$('mClose').onclick = closeModal;
-$('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
-document.addEventListener('keydown', e => {
-  if (e.key === 'Escape') {
-    closeModal();
-    $('settingsModal').hidden = true;
-    $('islandMenu').hidden = true;
-  }
-});
-document.addEventListener('visibilitychange', () => {
-  if (document.hidden) clearTimeout(state.timer);
-  else poll();
-});
+function setupGlobalEvents() {
+  $('new').onclick = () => create();
+  $('mClose').onclick = closeModal;
+  $('modal').onclick = e => { if (e.target === $('modal')) closeModal(); };
 
-setInterval(tick, 1000);
+  document.addEventListener('keydown', e => {
+    if (e.key === 'Escape') {
+      closeModal();
+      $('settingsModal').hidden = true;
+      $('islandMenu').hidden = true;
+    }
+  });
+
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) clearTimeout(state.timer);
+    else poll();
+  });
+}
 
 function route() {
   const app = location.hash === '#app';
@@ -759,17 +853,25 @@ function route() {
   if (target) target.scrollIntoView();
   else scrollTo(0, 0);
 }
-addEventListener('hashchange', route);
 
-const reveal = new IntersectionObserver(entries => entries.forEach(e => {
-  if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
-}));
-document.querySelectorAll('.reveal').forEach(n => reveal.observe(n));
+function setupReveal() {
+  const reveal = new IntersectionObserver(entries => entries.forEach(e => {
+    if (e.isIntersecting) { e.target.classList.add('in'); reveal.unobserve(e.target); }
+  }));
+  document.querySelectorAll('.reveal').forEach(n => reveal.observe(n));
+}
 
-route();
+/* ---------- Bootstrap ---------- */
+hydrateIcons();
+loadSpam();
+setupGlobalEvents();
 setupDiscordHomeHelper();
 setupSettings();
 setupIslandEvents();
+setupReveal();
+addEventListener('hashchange', route);
+setInterval(tick, 1000);
+route();
 
 const existing = accounts();
 const savedId = store.get(K.active);
